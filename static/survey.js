@@ -25,7 +25,7 @@ const palettes = {
   gray:"linear-gradient(90deg,#161719,#f8f8f8)",
   moss:"linear-gradient(90deg,#0a181a,#167053,#abc069,#f9efa7)",
 };
-const tabs = ["measure", "results", "exchange"];
+const tabs = ["measure", "results", "filmcard", "exchange"];
 
 const fetchJSON = async (url, opts = {}) => {
   const response = await fetch(url, opts);

@@ -7,6 +7,7 @@
   <title>GlassArchive · Panel conservation studio</title>
   <link rel="stylesheet" href="/assets/survey.css">
   <script src="/assets/survey.js" defer></script>
+  <script src="/assets/filmcards.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -39,6 +40,7 @@
       <nav class="tabs" aria-label="Workbench views">
         <button id="measure-tab" aria-current="page">Measure</button>
         <button id="results-tab">Saved findings <span id="result-count"></span></button>
+        <button id="filmcard-tab">揭取卡 <span id="filmcard-count"></span></button>
         <button id="exchange-tab">Exchange</button>
       </nav>
       <section id="measure-panel">
@@ -107,6 +109,27 @@
         <form id="check-exchange"><label>Verify a received ZIP<input name="bundle" type="file" accept=".zip,application/zip" required></label><button type="submit">Verify archive</button></form>
         <div id="exchange-verification"></div>
         <button id="restore-exchange" hidden>Restore as a separate survey</button>
+      </section>
+      <section id="filmcard-panel" hidden>
+        <section class="section-head fc-head">
+          <div>
+            <h2>临时保护膜揭取卡 · GS-202</h2>
+            <p>把每个取样点的线性亮度与同一个可实际叠放的顺序核在一起；只有所有相容叠序都让某片整片在最外侧才签发。本轮工具只收一片原状保护膜。</p>
+          </div>
+          <div class="fc-head-actions">
+            <button id="fc-refresh" type="button">Refresh cards</button>
+            <a id="fc-download-md" class="fc-download" hidden>Download card Markdown</a>
+          </div>
+        </section>
+        <div class="fc-layout">
+          <aside class="fc-list" aria-label="Removal cards">
+            <h3>Cards</h3>
+            <div id="fc-card-list"><p class="fc-muted">Loading…</p></div>
+          </aside>
+          <article id="fc-detail" class="fc-detail">
+            <p class="fc-muted">Select a card to inspect the stack-order proof, sign the round film and run the new-original / completion reviews.</p>
+          </article>
+        </div>
       </section>
     </div>
     <aside class="tool-rail" aria-label="Measurement tools">

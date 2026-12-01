@@ -1,0 +1,964 @@
+{
+  "schema": 1,
+  "kind": "glassarchive-film-removal-card",
+  "id": "FC-202-20-c345bfec",
+  "seed_key": "round202-canonical",
+  "workspace_id": "5ddcbb922e7f40bcb5041b6eb3997672",
+  "round": "gsb_solo_202_20",
+  "title": "临时保护膜揭取卡 · GS-202-20（A/B/C/D）",
+  "created_at": "2026-12-01T17:54:26+00:00",
+  "updated_at": "2026-12-01T17:54:26+00:00",
+  "revision": 6,
+  "status": "collected",
+  "review_state": "issued",
+  "spec": {
+    "round": "gsb_solo_202_20",
+    "title": "临时保护膜揭取卡 · GS-202-20（A/B/C/D）",
+    "grid": {
+      "width": 80,
+      "height": 64,
+      "mm_per_pixel": 0.24
+    },
+    "tolerance": 0.006,
+    "brightness": "linear reflected luminance = CIE Y of sRGB-linearised original detector RGB",
+    "model": "r <- r * transmission + scatter_base for every layer from board outward",
+    "films": [
+      {
+        "id": "A",
+        "name": "A 膜",
+        "box": [
+          6,
+          9,
+          38,
+          29
+        ],
+        "transmission": 0.6,
+        "scatter": 0.18,
+        "role": "临时保护膜",
+        "retained": false,
+        "window": [
+          7,
+          10,
+          24,
+          20
+        ],
+        "window_name": "A 希望先露出的检查窗"
+      },
+      {
+        "id": "B",
+        "name": "B 膜",
+        "box": [
+          25,
+          17,
+          50,
+          40
+        ],
+        "transmission": 0.5,
+        "scatter": 0.03,
+        "role": "临时保护膜",
+        "retained": false,
+        "window": [
+          39,
+          19,
+          49,
+          37
+        ],
+        "window_name": "B 希望先露出的检查窗"
+      },
+      {
+        "id": "C",
+        "name": "C 底膜",
+        "box": [
+          17,
+          21,
+          32,
+          47
+        ],
+        "transmission": 0.8,
+        "scatter": 0.15,
+        "role": "必须留位的底膜",
+        "retained": true,
+        "window": null,
+        "window_name": null
+      },
+      {
+        "id": "D",
+        "name": "D 膜",
+        "box": [
+          62,
+          10,
+          69,
+          17
+        ],
+        "transmission": 0.65,
+        "scatter": 0.1,
+        "role": "临时保护膜（单片）",
+        "retained": false,
+        "window": [
+          62,
+          10,
+          69,
+          17
+        ],
+        "window_name": "D 希望先露出的检查窗（等于膜框）"
+      }
+    ],
+    "samples": [
+      {
+        "key": "AB",
+        "x": 35,
+        "y": 24,
+        "bare": 0.028,
+        "pair": [
+          "A",
+          "B"
+        ],
+        "disputed": true,
+        "name": "AB 叠位（旧盖膜图缺证，返照试核补读）",
+        "observations": [
+          {
+            "slot": "old_cover",
+            "label": "旧盖膜原照 · AB",
+            "value": null,
+            "state": "missing",
+            "reason": "旧盖膜图在该点缺证，原像未给出可测读数"
+          },
+          {
+            "slot": "return_trial",
+            "label": "返照试核 · AB（约 0.130）",
+            "value": 0.13,
+            "state": "read",
+            "reason": "同一原图格对齐的下一次返照，AB 确实读到"
+          },
+          {
+            "slot": "return_control",
+            "label": "同一返照 · 独立罩对照 AB",
+            "value": null,
+            "state": "masked",
+            "reason": "同一返照的独立罩在该点挡住，对照点无原像读数"
+          }
+        ]
+      },
+      {
+        "key": "AC",
+        "x": 21,
+        "y": 24,
+        "bare": 0.148,
+        "pair": [
+          "A",
+          "C"
+        ],
+        "disputed": false,
+        "name": "AC 叠位",
+        "observations": [
+          {
+            "slot": "old_cover",
+            "label": "旧盖膜原照 · AC（约 0.339）",
+            "value": 0.339,
+            "state": "read"
+          }
+        ]
+      },
+      {
+        "key": "BC",
+        "x": 29,
+        "y": 34,
+        "bare": 0.033,
+        "pair": [
+          "B",
+          "C"
+        ],
+        "disputed": false,
+        "name": "BC 叠位（兼留 C 验收点）",
+        "observations": [
+          {
+            "slot": "old_cover",
+            "label": "旧盖膜原照 · BC（约 0.118）",
+            "value": 0.118,
+            "state": "read"
+          }
+        ]
+      },
+      {
+        "key": "D",
+        "x": 66,
+        "y": 13,
+        "bare": 0.151,
+        "pair": [
+          "D"
+        ],
+        "disputed": false,
+        "name": "单片 D 取样点",
+        "observations": [
+          {
+            "slot": "old_cover",
+            "label": "旧盖膜原照 · D（约 0.199）",
+            "value": 0.199,
+            "state": "read"
+          }
+        ]
+      }
+    ],
+    "completion_points": [
+      {
+        "key": "window_B",
+        "x": 45,
+        "y": 25,
+        "bare": 0.169,
+        "kind": "window",
+        "signed_film": "B",
+        "name": "B 已开窗内一点 (45,25)",
+        "expectation": "该点原仅覆 B；只去掉已签 B 后，完工照读数应回到裸底约 0.169"
+      },
+      {
+        "key": "retention_C",
+        "x": 29,
+        "y": 34,
+        "bare": 0.033,
+        "kind": "retention",
+        "kept_film": "C",
+        "name": "留膜验收点 · C 的 BC 叠位 (29,34)",
+        "expectation": "原先 C+B 两层（旧读约 0.118）；只去掉 B 后应只剩 C，亮度约 0.1764；若读到裸底 0.033 说明 C 也被拿掉"
+      }
+    ],
+    "policy": {
+      "tool_quota_per_round": 1,
+      "collected_form": "one intact original protective film (一片原状保护膜)",
+      "retained_films": [
+        "C"
+      ],
+      "sign_rule": "Only a film that is wholly outermost in every compatible actual stack order may be signed.",
+      "choice_rule": [
+        "qualified by the all-orders outermost rule",
+        "not a mandated retained base film",
+        "largest valuable inspection window actually exposed",
+        "then greatest resolved-dispute unlock value"
+      ]
+    }
+  },
+  "analysis": {
+    "tolerance": 0.006,
+    "sample_reports": [
+      {
+        "key": "AB",
+        "name": "AB 叠位（旧盖膜图缺证，返照试核补读）",
+        "x": 35,
+        "y": 24,
+        "bare": 0.028,
+        "pair": [
+          "A",
+          "B"
+        ],
+        "covering": [
+          "A",
+          "B"
+        ],
+        "disputed": true,
+        "observations": [
+          {
+            "slot": "old_cover",
+            "label": "旧盖膜原照 · AB",
+            "value": null,
+            "state": "missing",
+            "reason": "旧盖膜图在该点缺证，原像未给出可测读数"
+          },
+          {
+            "slot": "return_trial",
+            "label": "返照试核 · AB（约 0.130）",
+            "value": 0.13,
+            "state": "read",
+            "reason": "同一原图格对齐的下一次返照，AB 确实读到"
+          },
+          {
+            "slot": "return_control",
+            "label": "同一返照 · 独立罩对照 AB",
+            "value": null,
+            "state": "masked",
+            "reason": "同一返照的独立罩在该点挡住，对照点无原像读数"
+          }
+        ],
+        "order_fits": [
+          {
+            "order": [
+              "A",
+              "B"
+            ],
+            "predicted": 0.1284,
+            "max_residual": 0.0016,
+            "fits": true,
+            "observations": [
+              {
+                "slot": "return_trial",
+                "value": 0.13,
+                "predicted": 0.1284,
+                "residual": 0.0016,
+                "within_tolerance": true
+              }
+            ],
+            "steps": [
+              {
+                "film": "A",
+                "incoming": 0.028,
+                "transmission": 0.6,
+                "scatter": 0.18,
+                "outgoing": 0.1968
+              },
+              {
+                "film": "B",
+                "incoming": 0.1968,
+                "transmission": 0.5,
+                "scatter": 0.03,
+                "outgoing": 0.1284
+              }
+            ]
+          },
+          {
+            "order": [
+              "B",
+              "A"
+            ],
+            "predicted": 0.2064,
+            "max_residual": 0.0764,
+            "fits": false,
+            "observations": [
+              {
+                "slot": "return_trial",
+                "value": 0.13,
+                "predicted": 0.2064,
+                "residual": 0.0764,
+                "within_tolerance": false
+              }
+            ],
+            "steps": [
+              {
+                "film": "B",
+                "incoming": 0.028,
+                "transmission": 0.5,
+                "scatter": 0.03,
+                "outgoing": 0.044
+              },
+              {
+                "film": "A",
+                "incoming": 0.044,
+                "transmission": 0.6,
+                "scatter": 0.18,
+                "outgoing": 0.2064
+              }
+            ]
+          }
+        ],
+        "compatible_local_orders": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "has_reading": true,
+        "missing_slots": [
+          "old_cover",
+          "return_control"
+        ]
+      },
+      {
+        "key": "AC",
+        "name": "AC 叠位",
+        "x": 21,
+        "y": 24,
+        "bare": 0.148,
+        "pair": [
+          "A",
+          "C"
+        ],
+        "covering": [
+          "A",
+          "C"
+        ],
+        "disputed": false,
+        "observations": [
+          {
+            "slot": "old_cover",
+            "label": "旧盖膜原照 · AC（约 0.339）",
+            "value": 0.339,
+            "state": "read"
+          }
+        ],
+        "order_fits": [
+          {
+            "order": [
+              "A",
+              "C"
+            ],
+            "predicted": 0.36504,
+            "max_residual": 0.02604,
+            "fits": false,
+            "observations": [
+              {
+                "slot": "old_cover",
+                "value": 0.339,
+                "predicted": 0.36504,
+                "residual": 0.02604,
+                "within_tolerance": false
+              }
+            ],
+            "steps": [
+              {
+                "film": "A",
+                "incoming": 0.148,
+                "transmission": 0.6,
+                "scatter": 0.18,
+                "outgoing": 0.2688
+              },
+              {
+                "film": "C",
+                "incoming": 0.2688,
+                "transmission": 0.8,
+                "scatter": 0.15,
+                "outgoing": 0.36504
+              }
+            ]
+          },
+          {
+            "order": [
+              "C",
+              "A"
+            ],
+            "predicted": 0.34104,
+            "max_residual": 0.00204,
+            "fits": true,
+            "observations": [
+              {
+                "slot": "old_cover",
+                "value": 0.339,
+                "predicted": 0.34104,
+                "residual": 0.00204,
+                "within_tolerance": true
+              }
+            ],
+            "steps": [
+              {
+                "film": "C",
+                "incoming": 0.148,
+                "transmission": 0.8,
+                "scatter": 0.15,
+                "outgoing": 0.2684
+              },
+              {
+                "film": "A",
+                "incoming": 0.2684,
+                "transmission": 0.6,
+                "scatter": 0.18,
+                "outgoing": 0.34104
+              }
+            ]
+          }
+        ],
+        "compatible_local_orders": [
+          [
+            "C",
+            "A"
+          ]
+        ],
+        "has_reading": true,
+        "missing_slots": []
+      },
+      {
+        "key": "BC",
+        "name": "BC 叠位（兼留 C 验收点）",
+        "x": 29,
+        "y": 34,
+        "bare": 0.033,
+        "pair": [
+          "B",
+          "C"
+        ],
+        "covering": [
+          "B",
+          "C"
+        ],
+        "disputed": false,
+        "observations": [
+          {
+            "slot": "old_cover",
+            "label": "旧盖膜原照 · BC（约 0.118）",
+            "value": 0.118,
+            "state": "read"
+          }
+        ],
+        "order_fits": [
+          {
+            "order": [
+              "B",
+              "C"
+            ],
+            "predicted": 0.1872,
+            "max_residual": 0.0692,
+            "fits": false,
+            "observations": [
+              {
+                "slot": "old_cover",
+                "value": 0.118,
+                "predicted": 0.1872,
+                "residual": 0.0692,
+                "within_tolerance": false
+              }
+            ],
+            "steps": [
+              {
+                "film": "B",
+                "incoming": 0.033,
+                "transmission": 0.5,
+                "scatter": 0.03,
+                "outgoing": 0.0465
+              },
+              {
+                "film": "C",
+                "incoming": 0.0465,
+                "transmission": 0.8,
+                "scatter": 0.15,
+                "outgoing": 0.1872
+              }
+            ]
+          },
+          {
+            "order": [
+              "C",
+              "B"
+            ],
+            "predicted": 0.1182,
+            "max_residual": 0.0002,
+            "fits": true,
+            "observations": [
+              {
+                "slot": "old_cover",
+                "value": 0.118,
+                "predicted": 0.1182,
+                "residual": 0.0002,
+                "within_tolerance": true
+              }
+            ],
+            "steps": [
+              {
+                "film": "C",
+                "incoming": 0.033,
+                "transmission": 0.8,
+                "scatter": 0.15,
+                "outgoing": 0.1764
+              },
+              {
+                "film": "B",
+                "incoming": 0.1764,
+                "transmission": 0.5,
+                "scatter": 0.03,
+                "outgoing": 0.1182
+              }
+            ]
+          }
+        ],
+        "compatible_local_orders": [
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "has_reading": true,
+        "missing_slots": []
+      },
+      {
+        "key": "D",
+        "name": "单片 D 取样点",
+        "x": 66,
+        "y": 13,
+        "bare": 0.151,
+        "pair": [
+          "D"
+        ],
+        "covering": [
+          "D"
+        ],
+        "disputed": false,
+        "observations": [
+          {
+            "slot": "old_cover",
+            "label": "旧盖膜原照 · D（约 0.199）",
+            "value": 0.199,
+            "state": "read"
+          }
+        ],
+        "order_fits": [
+          {
+            "order": [
+              "D"
+            ],
+            "predicted": 0.19815,
+            "max_residual": 0.00085,
+            "fits": true,
+            "observations": [
+              {
+                "slot": "old_cover",
+                "value": 0.199,
+                "predicted": 0.19815,
+                "residual": 0.00085,
+                "within_tolerance": true
+              }
+            ],
+            "steps": [
+              {
+                "film": "D",
+                "incoming": 0.151,
+                "transmission": 0.65,
+                "scatter": 0.1,
+                "outgoing": 0.19815
+              }
+            ]
+          }
+        ],
+        "compatible_local_orders": [
+          [
+            "D"
+          ]
+        ],
+        "has_reading": true,
+        "missing_slots": []
+      }
+    ],
+    "global_orders": [
+      [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "A",
+        "D",
+        "B"
+      ],
+      [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      [
+        "D",
+        "C",
+        "A",
+        "B"
+      ]
+    ],
+    "compatible_order_count": 4,
+    "contradiction": false,
+    "pair_constraints": [
+      {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "sample": "AB",
+        "inner": "A",
+        "outer": "B",
+        "unanimous": true,
+        "max_residual": 0.0016,
+        "evidence": [
+          {
+            "slot": "return_trial",
+            "residual": 0.0016
+          }
+        ],
+        "orientation_count": 1
+      },
+      {
+        "pair": [
+          "A",
+          "C"
+        ],
+        "sample": "AC",
+        "inner": "C",
+        "outer": "A",
+        "unanimous": true,
+        "max_residual": 0.00204,
+        "evidence": [
+          {
+            "slot": "old_cover",
+            "residual": 0.00204
+          }
+        ],
+        "orientation_count": 1
+      },
+      {
+        "pair": [
+          "B",
+          "C"
+        ],
+        "sample": "BC",
+        "inner": "C",
+        "outer": "B",
+        "unanimous": true,
+        "max_residual": 0.0002,
+        "evidence": [
+          {
+            "slot": "old_cover",
+            "residual": 0.0002
+          }
+        ],
+        "orientation_count": 1
+      }
+    ],
+    "qualification": {
+      "A": {
+        "qualified": false,
+        "wholly_outermost_orders": 0,
+        "compatible_orders": 4,
+        "overlap_partners": [
+          "B",
+          "C"
+        ],
+        "pressed_by_in_some_order": [
+          "B"
+        ],
+        "retained_base": false,
+        "window_area_px": 170,
+        "window_area_mm2": 9.792
+      },
+      "B": {
+        "qualified": true,
+        "wholly_outermost_orders": 4,
+        "compatible_orders": 4,
+        "overlap_partners": [
+          "A",
+          "C"
+        ],
+        "pressed_by_in_some_order": [],
+        "retained_base": false,
+        "window_area_px": 180,
+        "window_area_mm2": 10.368
+      },
+      "C": {
+        "qualified": false,
+        "wholly_outermost_orders": 0,
+        "compatible_orders": 4,
+        "overlap_partners": [
+          "A",
+          "B"
+        ],
+        "pressed_by_in_some_order": [
+          "A",
+          "B"
+        ],
+        "retained_base": true,
+        "window_area_px": 0,
+        "window_area_mm2": 0.0
+      },
+      "D": {
+        "qualified": true,
+        "wholly_outermost_orders": 4,
+        "compatible_orders": 4,
+        "overlap_partners": [],
+        "pressed_by_in_some_order": [],
+        "retained_base": false,
+        "window_area_px": 49,
+        "window_area_mm2": 2.8224
+      }
+    },
+    "recommended_film": "B",
+    "recommendation": {
+      "film": "B",
+      "candidates": [
+        {
+          "film": "B",
+          "window_area_px": 180,
+          "window_area_mm2": 10.368,
+          "dispute_unlocks": 2,
+          "window_other_films": [],
+          "label": "B 膜"
+        },
+        {
+          "film": "D",
+          "window_area_px": 49,
+          "window_area_mm2": 2.8224,
+          "dispute_unlocks": 0,
+          "window_other_films": [],
+          "label": "D 膜"
+        }
+      ],
+      "reasons": [
+        "B 在全部 4 个相容叠序中均整片最外，满足签发硬规则",
+        "检查窗面积 180 px（10.368 mm²），为候选中最大的有价值开窗",
+        "在 2 对已核叠位中处于最外层，领取它同时解开争议叠链的顶部"
+      ]
+    },
+    "canonical_order": [
+      "C",
+      "A",
+      "B",
+      "D"
+    ]
+  },
+  "decision": {
+    "film": "B",
+    "film_name": "B 膜",
+    "reviewer": "GA-202 值班修复师（本轮执行）",
+    "note": "按任务给定系数、底值与 ±0.006 容差核合四点：AC 唯一 C<A、BC 唯一 C<B、AB 返照唯一 A<B、D 单膜自洽；相容全局叠序仅 D 插入位置不同，交叠链 C<A<B 唯一，B 在所有相容顺序中整片最外，且 B 检查窗 180px 最大。本轮工具只收 B 一片原状保护膜，C 留位。",
+    "signed_at": "2026-12-01T17:54:26+00:00",
+    "rule": "all compatible orders make the whole film outermost",
+    "compatible_orders": 4,
+    "recommendation": {
+      "film": "B",
+      "candidates": [
+        {
+          "film": "B",
+          "window_area_px": 180,
+          "window_area_mm2": 10.368,
+          "dispute_unlocks": 2,
+          "window_other_films": [],
+          "label": "B 膜"
+        },
+        {
+          "film": "D",
+          "window_area_px": 49,
+          "window_area_mm2": 2.8224,
+          "dispute_unlocks": 0,
+          "window_other_films": [],
+          "label": "D 膜"
+        }
+      ],
+      "reasons": [
+        "B 在全部 4 个相容叠序中均整片最外，满足签发硬规则",
+        "检查窗面积 180 px（10.368 mm²），为候选中最大的有价值开窗",
+        "在 2 对已核叠位中处于最外层，领取它同时解开争议叠链的顶部"
+      ]
+    }
+  },
+  "collection": {
+    "film": "B",
+    "film_name": "B 膜",
+    "collected_at": "2026-12-01T17:54:26+00:00",
+    "actor": "GA-202 值班修复师（本轮执行）",
+    "tool": "single-intact-original-protective-film",
+    "quota_per_round": 1,
+    "sequence": 1,
+    "intact": true,
+    "note": "本轮揭取工具唯一实际领取的一片原状保护膜"
+  },
+  "evidence": {
+    "base_calibration": {
+      "capture_id": "526c88aad3a140b28a56ba6f43aa7ecc",
+      "name": "修前未盖膜同光照标定底图 · 80x64 训练原照",
+      "label": "修前未盖膜同光照标定底图 · 80x64 训练原照",
+      "at": "2026-12-01T17:54:26+00:00",
+      "width": 80,
+      "height": 64
+    },
+    "old_cover": {
+      "capture_id": "d001f4d87b4540f1b8d5f62e9ae0c90a",
+      "name": "盖膜后旧原照 · 旧档（AB 缺证，罩挡）",
+      "label": "盖膜后旧原照 · 旧档（AB 缺证，罩挡）",
+      "at": "2026-12-01T17:54:26+00:00",
+      "width": 80,
+      "height": 64
+    },
+    "return_trial": {
+      "capture_id": "556fdce454904eb0aadbe81587033c72",
+      "name": "下一次返照试核 · AB(35,24) 读到约0.130",
+      "label": "下一次返照试核 · AB(35,24) 读到约0.130",
+      "at": "2026-12-01T17:54:26+00:00",
+      "width": 80,
+      "height": 64
+    },
+    "return_control": {
+      "capture_id": "a5635d44fd0e4785af4b254b597990a3",
+      "name": "同一返照＋独立罩对照 · AB(35,24) 被挡",
+      "label": "同一返照＋独立罩对照 · AB(35,24) 被挡",
+      "at": "2026-12-01T17:54:26+00:00",
+      "width": 80,
+      "height": 64
+    }
+  },
+  "rechecks": [],
+  "completions": [],
+  "recheck": null,
+  "completion": null,
+  "events": [
+    {
+      "at": "2026-12-01T17:54:26+00:00",
+      "type": "created",
+      "actor": "seed-script",
+      "detail": "按 80×64 / 0.24 mm 原图格建档；相容叠序 4 个；推荐 B。"
+    },
+    {
+      "at": "2026-12-01T17:54:26+00:00",
+      "type": "evidence_bound",
+      "actor": "workbench",
+      "detail": "绑定原照证据 base_calibration ← 修前未盖膜同光照标定底图 · 80x64 训练原照 (526c88aa)"
+    },
+    {
+      "at": "2026-12-01T17:54:26+00:00",
+      "type": "evidence_bound",
+      "actor": "workbench",
+      "detail": "绑定原照证据 old_cover ← 盖膜后旧原照 · 旧档（AB 缺证，罩挡） (d001f4d8)"
+    },
+    {
+      "at": "2026-12-01T17:54:26+00:00",
+      "type": "evidence_bound",
+      "actor": "workbench",
+      "detail": "绑定原照证据 return_trial ← 下一次返照试核 · AB(35,24) 读到约0.130 (556fdce4)"
+    },
+    {
+      "at": "2026-12-01T17:54:26+00:00",
+      "type": "evidence_bound",
+      "actor": "workbench",
+      "detail": "绑定原照证据 return_control ← 同一返照＋独立罩对照 · AB(35,24) 被挡 (a5635d44)"
+    },
+    {
+      "at": "2026-12-01T17:54:26+00:00",
+      "type": "signed",
+      "actor": "GA-202 值班修复师（本轮执行）",
+      "detail": "签发 B（B 膜）：全部 4 个相容叠序均使其整片最外。按任务给定系数、底值与 ±0.006 容差核合四点：AC 唯一 C<A、BC 唯一 C<B、AB 返照唯一 A<B、D 单膜自洽；相容全局叠序仅 D 插入位置不同，交叠链 C<A<B 唯一，B 在所有相容顺序中整片最外，且 B 检查窗 180px 最大。本轮工具只收 B 一片原状保护膜，C 留位。"
+    },
+    {
+      "at": "2026-12-01T17:54:26+00:00",
+      "type": "collected",
+      "actor": "GA-202 值班修复师（本轮执行）",
+      "detail": "登记本轮唯一领取：B 一片原状保护膜，配额 1/轮。"
+    }
+  ],
+  "links": [
+    {
+      "role": "base_calibration",
+      "label": "修前未盖膜同光照标定底图 · 80x64 训练原照",
+      "capture_id": "526c88aad3a140b28a56ba6f43aa7ecc",
+      "name": "修前未盖膜同光照标定底图 · 80x64 训练原照",
+      "viewer_url": "/api/captures/526c88aad3a140b28a56ba6f43aa7ecc/view.png?view=original",
+      "supplied_url": "/api/captures/526c88aad3a140b28a56ba6f43aa7ecc/data/supplied",
+      "workspace_id": "5ddcbb922e7f40bcb5041b6eb3997672"
+    },
+    {
+      "role": "old_cover",
+      "label": "盖膜后旧原照 · 旧档（AB 缺证，罩挡）",
+      "capture_id": "d001f4d87b4540f1b8d5f62e9ae0c90a",
+      "name": "盖膜后旧原照 · 旧档（AB 缺证，罩挡）",
+      "viewer_url": "/api/captures/d001f4d87b4540f1b8d5f62e9ae0c90a/view.png?view=original",
+      "supplied_url": "/api/captures/d001f4d87b4540f1b8d5f62e9ae0c90a/data/supplied",
+      "workspace_id": "5ddcbb922e7f40bcb5041b6eb3997672"
+    },
+    {
+      "role": "return_trial",
+      "label": "下一次返照试核 · AB(35,24) 读到约0.130",
+      "capture_id": "556fdce454904eb0aadbe81587033c72",
+      "name": "下一次返照试核 · AB(35,24) 读到约0.130",
+      "viewer_url": "/api/captures/556fdce454904eb0aadbe81587033c72/view.png?view=original",
+      "supplied_url": "/api/captures/556fdce454904eb0aadbe81587033c72/data/supplied",
+      "workspace_id": "5ddcbb922e7f40bcb5041b6eb3997672"
+    },
+    {
+      "role": "return_control",
+      "label": "同一返照＋独立罩对照 · AB(35,24) 被挡",
+      "capture_id": "a5635d44fd0e4785af4b254b597990a3",
+      "name": "同一返照＋独立罩对照 · AB(35,24) 被挡",
+      "viewer_url": "/api/captures/a5635d44fd0e4785af4b254b597990a3/view.png?view=original",
+      "supplied_url": "/api/captures/a5635d44fd0e4785af4b254b597990a3/data/supplied",
+      "workspace_id": "5ddcbb922e7f40bcb5041b6eb3997672"
+    }
+  ]
+}

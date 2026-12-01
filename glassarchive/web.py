@@ -12,6 +12,7 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from .archive import create_exchange, public_check, verify_exchange
 from .demo import TRAINING_LABEL, TRAINING_SOURCE, survey_frames
 from .export import capture_uploads, encoded_csv, fields_for, graphic, grid_csv
+from .filmcard import FilmCardService, render_card_markdown
 from .frame import Scene, from_upload, original_attachment
 from .fieldreport import field_sheets
 from .intake import commit_capture_batch, example_manifest, stage_capture_batch
@@ -68,6 +69,7 @@ def create_app(data_root=None):
     app.config["MAX_FORM_MEMORY_SIZE"] = 600 * 1024
     app.config["MAX_FORM_PARTS"] = 30
     store = WorkspaceStore(data_root or os.getenv("GLASSARCHIVE_DATA", "data"))
+    film_cards = FilmCardService(store)
 
     @app.after_request
     def shape_response(response):
@@ -350,6 +352,103 @@ def create_app(data_root=None):
         spots = store.spot_readings(capture_id)
         return jsonify(replay_spots(store.load_frame(capture), spots))
 
+    # ---- Temporary protective-film removal cards (GS-202 round) ---------- #
+    @app.get("/api/film-cards")
+    def film_card_list():
+        return jsonify(cards=film_cards.list_cards(request.args.get("workspace_id") or None))
+
+    @app.post("/api/film-cards")
+    def film_card_create():
+        data = payload()
+        card = film_cards.create_card(
+            workspace_id=data.get("workspace_id") or None,
+            seed_key=data.get("seed_key") if isinstance(data.get("seed_key"), str) else None,
+            title=data.get("title") if isinstance(data.get("title"), str) else None,
+            actor=text_value(data.get("actor", "workbench"), "Actor", 80, required=False),
+        )
+        return jsonify(card), 201
+
+    @app.get("/api/film-cards/<card_id>")
+    def film_card_read(card_id):
+        return jsonify(film_cards.get_card(card_id))
+
+    @app.get("/api/film-cards/<card_id>/card.md")
+    def film_card_markdown(card_id):
+        card = film_cards.get_card(card_id)
+        return download(render_card_markdown(card).encode("utf-8"),
+                        "text/markdown; charset=utf-8", f"{card['id']}-removal-card.md")
+
+    @app.post("/api/film-cards/<card_id>/sign")
+    def film_card_sign(card_id):
+        data = payload()
+        card = film_cards.sign_card(
+            card_id,
+            text_value(data.get("film"), "Film identifier", 4),
+            text_value(data.get("reviewer", "GlassArchive workbench"), "Reviewer", 60, required=False),
+            text_value(data.get("note", ""), "Signing note", 700, required=False),
+            expected_revision=data.get("revision"),
+        )
+        return jsonify(card)
+
+    def _card_review_frame():
+        """Build a review capture frame from either a multipart upload or JSON."""
+        upload = request.files.get("photo")
+        if upload is None or not upload.filename:
+            return None
+        form = dict(request.form)
+        metadata = {
+            "name": form.get("name", "复核原照"),
+            "instrument": form.get("instrument", "GlassArchive review camera"),
+            "orientation": form.get("orientation", "upright"),
+            "light_mode": form.get("light_mode", "reflected"),
+            "stage": form.get("stage", "before"),
+            "specimen_kind": form.get("specimen_kind", "panel-survey"),
+            "specimen_part": form.get("specimen_part", "panel-face"),
+            "mm_per_pixel": form.get("mm_per_pixel", "0.24"),
+            "notes": form.get("notes", ""),
+            "captured_at": form.get("captured_at") or None,
+        }
+        mask_upload = request.files.get("support")
+        mask_stream = mask_upload.stream if mask_upload is not None and mask_upload.filename else None
+        return from_upload(upload.stream, metadata, support_upload=mask_stream), form
+
+    @app.post("/api/film-cards/<card_id>/recheck")
+    def film_card_recheck(card_id):
+        frame_and_form = _card_review_frame()
+        if frame_and_form is not None:
+            frame, form = frame_and_form
+            card = film_cards.recheck_with_frame(
+                card_id, frame, name=form.get("name", "新原照复核"),
+                actor=form.get("reviewer", "reviewer"), note=form.get("note", ""),
+                radius=integer(form.get("radius", 0), "Reading radius", 0, 30))
+            return jsonify(card), 201
+        data = payload()
+        card = film_cards.recheck_from_capture(
+            card_id, text_value(data.get("capture_id"), "Capture identifier", 64),
+            actor=text_value(data.get("reviewer", "reviewer"), "Reviewer", 60, required=False),
+            note=text_value(data.get("note", ""), "Recheck note", 700, required=False),
+            radius=integer(data.get("radius", 0), "Reading radius", 0, 30),
+        )
+        return jsonify(card), 201
+
+    @app.post("/api/film-cards/<card_id>/completion")
+    def film_card_completion(card_id):
+        frame_and_form = _card_review_frame()
+        if frame_and_form is not None:
+            frame, form = frame_and_form
+            card = film_cards.completion_with_frame(
+                card_id, frame, name=form.get("name", "完工反射照"),
+                actor=form.get("reviewer", "reviewer"), note=form.get("note", ""),
+                radius=integer(form.get("radius", 0), "Reading radius", 0, 30))
+            return jsonify(card), 201
+        data = payload()
+        card = film_cards.completion_from_capture(
+            card_id, text_value(data.get("capture_id"), "Capture identifier", 64),
+            actor=text_value(data.get("reviewer", "reviewer"), "Reviewer", 60, required=False),
+            note=text_value(data.get("note", ""), "Completion note", 700, required=False),
+            radius=integer(data.get("radius", 0), "Reading radius", 0, 30),
+        )
+        return jsonify(card), 201
 
     return app
 
